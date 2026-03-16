@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and fill in. Do not commit terraform.tfvars.
+
+region   = "af-south-1"
+repo_url = "https://github.com/YOUR_USER/nearMe-kasi.git"
+
+# Your Mapbox token (from https://account.mapbox.com/)
+mapbox_token = "pk.eyJ..."
+
+# Paste the contents of your id_rsa.pub (one line)
+ssh_public_key = "ssh-rsa AAAAB3... you@host"
+
+# Optional: instance name and flavor (smallest to stay under $100)
+# instance_name = "nearme-kasi"
+# flavor_name    = "s6.small.2"

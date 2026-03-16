@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* White + White Smoke base; color only where it makes sense */
+@theme {
+  --color-white: #ffffff;
+  --color-white-smoke: #f5f5f5;
+  --color-text: #1a1a1a;
+  --color-text-muted: #6c757d;
+  --color-border: #e0e0e0;
+  --color-accent: #0d6efd;
+  --color-accent-hover: #0b5ed7;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
+
+.status-pill {
+  @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide;
+}
+
+.status-open {
+  background-color: rgb(25 135 84 / 0.12);
+  color: #198754;
+  box-shadow: inset 0 0 0 1px rgb(25 135 84 / 0.3);
+}
+
+.status-busy {
+  background-color: rgb(255 193 7 / 0.2);
+  color: #b8860b;
+  box-shadow: inset 0 0 0 1px rgb(255 193 7 / 0.4);
+}
+
+.status-closingSoon {
+  background-color: rgb(253 126 20 / 0.15);
+  color: #fd7e14;
+  box-shadow: inset 0 0 0 1px rgb(253 126 20 / 0.35);
+}
+
+.status-soldOut {
+  background-color: rgb(220 53 69 / 0.12);
+  color: #dc3545;
+  box-shadow: inset 0 0 0 1px rgb(220 53 69 / 0.3);
+}
+
+.status-closed {
+  background-color: rgb(108 117 125 / 0.2);
+  color: #6c757d;
+  box-shadow: inset 0 0 0 1px rgb(108 117 125 / 0.4);
+}
+
+/* Mapbox: markers must sit above the canvas and be visible */
+.mapboxgl-marker-container {
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.mapbox-marker-business {
+  pointer-events: auto;
+  z-index: 1;
+}
+
+/* Mapbox hover popup — white/whitesmoke with dark text */
+.mapbox-popup-hover.mapboxgl-popup .mapboxgl-popup-content {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(224, 224, 224, 0.75);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.mapbox-popup-hover.mapboxgl-popup .mapboxgl-popup-tip {
+  border-top-color: #e0e0e0;
+}
